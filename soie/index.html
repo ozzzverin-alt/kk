@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KK_anthem</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    video.bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      /* убрали затемнение */
+    }
+
+    .player {
+      text-align: center;
+      background: rgba(0,0,0,0.4);
+      padding: 20px;
+      border-radius: 20px;
+    }
+
+    .cover {
+      width: 280px;
+      height: 280px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .controls button {
+      background: #1db954;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      margin: 0 10px;
+      font-size: 22px;
+      color: white;
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 200px;
+      height: 5px;
+      border-radius: 5px;
+      background: #444;
+      outline: none;
+      vertical-align: middle;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #1db954;
+      cursor: pointer;
+      margin-top: -5px; /* центрируем кружок относительно линии */
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #1db954;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <video class="bg-video" id="bgVideo" loop muted>
+    <source src="movie/movie.mp4" type="video/mp4">
+  </video>
+
+  <div class="player">
+    <img src="cover.jpg" alt="Обложка" class="cover">
+    <h2>KK_anthem</h2>
+    <audio id="audio" src="song.mp3"></audio>
+    <div class="controls">
+      <button id="play">▶</button>
+    </div>
+    <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+  </div>
+
+  <script>
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('play');
+    const volume = document.getElementById('volume');
+    const bgVideo = document.getElementById('bgVideo');
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        bgVideo.play();
+        playBtn.textContent = '❚❚';
+      } else {
+        audio.pause();
+        bgVideo.pause();
+        playBtn.textContent = '▶';
+      }
+    });
+
+    volume.addEventListener('input', () => {
+      audio.volume = volume.value;
+    });
+  </script>
+
+</body>
+</html>
